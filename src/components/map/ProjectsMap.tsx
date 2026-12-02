@@ -19,17 +19,21 @@ const CATEGORY_GLYPH: Record<Project["category"], string> = {
 export default function ProjectsMap({
   projects,
   activeSlug,
+  focusKey,
   onSelect,
   className,
 }: {
   projects: Project[];
   activeSlug?: string;
+  /** Cambia en cada toque, para reabrir la ficha aunque sea la misma casa. */
+  focusKey?: number;
   onSelect?: (slug: string) => void;
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
   const markersRef = useRef<Record<string, any>>({});
+  const clusterRef = useRef<any>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -110,6 +114,7 @@ export default function ProjectsMap({
       });
 
       map.addLayer(cluster);
+      clusterRef.current = cluster;
 
       if (pts.length === 1) map.setView(pts[0], 13);
       else if (pts.length > 1) map.fitBounds(L.latLngBounds(pts).pad(0.25));
@@ -126,6 +131,7 @@ export default function ProjectsMap({
         mapRef.current.remove();
         mapRef.current = null;
         markersRef.current = {};
+        clusterRef.current = null;
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -135,13 +141,24 @@ export default function ProjectsMap({
   useEffect(() => {
     if (!activeSlug || !mapRef.current) return;
     const marker = markersRef.current[activeSlug];
-    if (marker) {
-      mapRef.current.setView(marker.getLatLng(), Math.max(mapRef.current.getZoom(), 14), {
-        animate: true,
-      });
+    if (!marker) return;
+    const map = mapRef.current;
+    const open = () => {
+      // Centrar un poco más abajo del pin para que la ficha (que se abre hacia arriba) quepa entera.
+      const z = Math.max(map.getZoom(), 14);
+      const pt = map.project(marker.getLatLng(), z).subtract([0, 140]);
+      map.setView(map.unproject(pt, z), z, { animate: false });
       marker.openPopup();
+    };
+    // Si el pin está dentro de un grupo (el círculo con número), primero se abre el grupo;
+    // si no, el grupo se redibuja al terminar el zoom y cierra la ficha.
+    const cluster = clusterRef.current;
+    if (cluster?.getVisibleParent && cluster.getVisibleParent(marker) !== marker) {
+      cluster.zoomToShowLayer(marker, open);
+    } else {
+      open();
     }
-  }, [activeSlug]);
+  }, [activeSlug, focusKey]);
 
   return (
     <div

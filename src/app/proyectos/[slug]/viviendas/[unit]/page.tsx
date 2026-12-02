@@ -43,10 +43,15 @@ export function generateMetadata({ params }: { params: { slug: string; unit: str
 function Spec({ icon, label, value }: { icon: IconName; label: string; value?: string | number | null }) {
   if (value == null || value === "") return null;
   return (
-    <div className="rounded-xl border border-navy/8 bg-white p-4">
-      <Icon name={icon} size={20} className="text-gold-deep" />
-      <p className="mt-2 font-serif text-lg font-semibold text-navy">{value}</p>
-      <p className="text-[0.68rem] uppercase tracking-wide text-navy/45">{label}</p>
+    // flex-1 + ancho mínimo: si queda una tarjeta sola en la fila, ocupa todo el ancho.
+    <div className="flex min-w-[calc(50%-0.375rem)] flex-1 items-center gap-3 rounded-xl border border-navy/8 bg-white p-4 sm:min-w-[150px]">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold/12 text-gold-deep">
+        <Icon name={icon} size={20} />
+      </span>
+      <span className="min-w-0">
+        <span className="block font-serif text-lg font-semibold leading-tight text-navy">{value}</span>
+        <span className="block text-[0.68rem] uppercase tracking-wide text-navy/45">{label}</span>
+      </span>
     </div>
   );
 }
@@ -136,7 +141,7 @@ export default function UnitPage({ params }: { params: { slug: string; unit: str
             </div>
 
             {/* Características */}
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Spec icon="ruler" label="Terreno" value={formatArea(unit.lotArea)} />
               <Spec icon="grid" label="Construcción" value={formatArea(unit.constructionArea)} />
               <Spec icon="building" label="Oficina" value={formatArea(unit.officeArea)} />
@@ -150,12 +155,8 @@ export default function UnitPage({ params }: { params: { slug: string; unit: str
             {/* Plano arquitectónico — interactivo si hay datos, imagen si no */}
             {unit.interactiveFloorplan?.length ? (
               <div className="mt-8">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-xl font-medium text-navy">Plano interactivo</h2>
-                  <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-medium text-gold-deep">
-                    Explora cada ambiente
-                  </span>
-                </div>
+                <h2 className="text-xl font-medium text-navy">Plano interactivo</h2>
+                <p className="mt-1 text-sm text-navy/60">Toque un ambiente para ubicarlo en el plano.</p>
                 <div className="mt-3">
                   <InteractiveFloorplan levels={unit.interactiveFloorplan} />
                 </div>

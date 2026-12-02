@@ -40,6 +40,17 @@ export function ProjectsExplorer({
   const [cat, setCat] = useState<ProjectCategory | "all">(initialCat);
   const [activeSlug, setActiveSlug] = useState<string | undefined>();
   const listRef = useRef<HTMLDivElement>(null);
+  const mapBoxRef = useRef<HTMLDivElement>(null);
+  const [focusKey, setFocusKey] = useState(0);
+
+  // Tocar una casa de la lista: en celular (mapa arriba de la lista) se sube al mapa con su ficha abierta.
+  const pickFromList = (slug: string) => {
+    setActiveSlug(slug);
+    setFocusKey((k) => k + 1);
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      mapBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   // Texto de búsqueda opcional que llega desde el buscador del hero (?q=)
   const qParam = (searchParams.get("q") ?? "").trim().toLowerCase();
@@ -200,7 +211,7 @@ export function ProjectsExplorer({
                     <button
                       key={p.id}
                       id={`proj-row-${p.slug}`}
-                      onClick={() => setActiveSlug(p.slug)}
+                      onClick={() => pickFromList(p.slug)}
                       className={clsx(
                         "group flex gap-3 rounded-xl border bg-white p-3 text-left transition-all",
                         active ? "border-gold ring-2 ring-gold/30" : "border-navy/8 hover:border-navy/20"
@@ -226,8 +237,8 @@ export function ProjectsExplorer({
                   );
                 })}
               </div>
-              <div className="order-1 h-[420px] overflow-hidden rounded-xl2 border border-navy/10 lg:order-2 lg:h-[640px]">
-                <ProjectsMapLazy projects={filtered} activeSlug={activeSlug} onSelect={selectFromMap} className="h-full w-full" />
+              <div ref={mapBoxRef} className="order-1 h-[460px] scroll-mt-24 overflow-hidden rounded-xl2 border border-navy/10 lg:order-2 lg:h-[640px]">
+                <ProjectsMapLazy projects={filtered} activeSlug={activeSlug} focusKey={focusKey} onSelect={selectFromMap} className="h-full w-full" />
               </div>
             </div>
           )}
