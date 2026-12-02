@@ -82,8 +82,6 @@ export function ImanaPage({ project }: { project: Project }) {
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-white/60">
             <Link href="/" className="hover:text-gold">Inicio</Link>
             <Icon name="chevron-right" size={14} />
-            <Link href="/proyectos" className="hover:text-gold">Proyectos</Link>
-            <Icon name="chevron-right" size={14} />
             <span className="text-white/90">{project.name}</span>
           </nav>
 

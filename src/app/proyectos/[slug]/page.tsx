@@ -59,7 +59,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-white/60">
             <Link href="/" className="hover:text-gold">Inicio</Link>
             <Icon name="chevron-right" size={14} />
-            <Link href="/proyectos" className="hover:text-gold">Proyectos</Link>
+            <Link href="/proyectos" className="hover:text-gold">Residenciales</Link>
             <Icon name="chevron-right" size={14} />
             <span className="text-white/90">{project.name}</span>
           </nav>

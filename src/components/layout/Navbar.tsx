@@ -21,6 +21,10 @@ export function Navbar() {
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
+  // El enlace activo es el más específico (/proyectos/imana gana a /proyectos).
+  const activeHref = site.nav
+    .filter((n) => (n.href === "/" ? pathname === "/" : pathname.startsWith(n.href)))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
 
   return (
     <header
@@ -36,8 +40,7 @@ export function Navbar() {
 
         <div className="hidden items-center gap-1 md:flex">
           {site.nav.map((item) => {
-            const active =
-              item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+            const active = activeHref === item.href;
             return (
               <Link
                 key={item.href}
@@ -48,6 +51,9 @@ export function Navbar() {
                 )}
               >
                 {item.label}
+                {"detail" in item && (
+                  <span className="hidden font-normal text-navy/45 lg:inline"> · {item.detail}</span>
+                )}
                 {active && <span className="mx-3.5 block h-px bg-gold" />}
               </Link>
             );
@@ -83,6 +89,7 @@ export function Navbar() {
                 className="rounded-md px-2 py-3 text-base font-medium text-navy/80"
               >
                 {item.label}
+                {"detail" in item && <span className="font-normal text-navy/50"> · {item.detail}</span>}
               </Link>
             ))}
             <div className="mt-2 flex gap-3">

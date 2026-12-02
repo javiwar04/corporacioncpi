@@ -1,10 +1,12 @@
+import type { UnitStatus } from "@/data/types";
 import { STATUS_ORDER, statusMeta } from "@/lib/status";
 
 // Leyenda siempre visible. Refuerza el estado con texto + muestra de patrón.
-export function Legend({ className }: { className?: string }) {
+// Si se pasan `statuses`, solo se muestran esos (los que existen en el proyecto).
+export function Legend({ className, statuses }: { className?: string; statuses?: UnitStatus[] }) {
   return (
     <ul className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-sm ${className ?? ""}`}>
-      {STATUS_ORDER.map((s) => {
+      {(statuses ?? STATUS_ORDER).map((s) => {
         const m = statusMeta(s);
         return (
           <li key={s} className="flex items-center gap-2 text-navy/70">

@@ -27,7 +27,7 @@ export default function FavoritosPage() {
           <div className="grid place-items-center gap-3 rounded-xl2 border border-dashed border-navy/15 bg-white py-20 text-center">
             <Icon name="heart" size={32} className="text-navy/30" />
             <p className="text-navy/60">Aún no has guardado ninguna propiedad.</p>
-            <Link href="/proyectos" className="btn-primary">Explorar proyectos</Link>
+            <Link href="/proyectos" className="btn-primary">Explorar residenciales</Link>
           </div>
         )}
 

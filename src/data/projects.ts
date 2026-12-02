@@ -405,7 +405,7 @@ export const projects: Project[] = [
         "/projects/casa-tierra-y-casa-aire/jardin-posterior.webp",
         "/projects/casa-tierra-y-casa-aire/piscina.webp",
       ],
-      floorPlans: ["/projects/casa-tierra-y-casa-aire/plan-planta-baja.webp"],
+      floorPlans: ["/projects/casa-tierra-y-casa-aire/plan-planta-baja.webp", "/projects/casa-tierra-y-casa-aire/plan-techos.webp"],
     })),
   },
 

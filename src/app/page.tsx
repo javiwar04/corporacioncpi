@@ -70,16 +70,6 @@ export default function HomePage() {
     <>
       {/* ── HERO + 3 PUERTAS ───────────────────────────────── */}
       <section className="relative overflow-hidden bg-navy text-white">
-        <div className="absolute inset-0">
-          <Image
-            src="/projects/refugio-de-la-condesa/cover.webp"
-            alt=""
-            fill
-            priority
-            className="object-cover opacity-35"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/85 to-navy" />
-        </div>
 
         <div className="container-cpi relative z-10 pb-16 pt-20 sm:pt-24">
           <div className="mx-auto max-w-4xl text-center">
@@ -148,7 +138,7 @@ export default function HomePage() {
               </p>
             </div>
             <Link href="/proyectos?tipo=residencial" className="btn-ghost">
-              Ver todos los proyectos <Icon name="arrow-right" size={16} />
+              Ver todos los residenciales <Icon name="arrow-right" size={16} />
             </Link>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -178,17 +168,17 @@ export default function HomePage() {
                 {formatArea(Math.max(...imanaSizes))}, cada una con nave, oficina, mezzanine y parqueo, en el
                 principal nodo urbano de Petén. Elija la suya desde el masterplan interactivo.
               </p>
-              <dl className="mt-6 grid grid-cols-2 gap-4">
+              <dl className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
                 <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3">
-                  <dt className="text-[0.7rem] uppercase tracking-wide text-white/50">Renta</dt>
-                  <dd className="font-serif text-xl font-semibold text-gold">desde {formatUsd(imanaPricing.rentaDesdeM2, true)}/m²</dd>
+                  <dt className="text-[0.7rem] uppercase tracking-wide text-white/50">Renta desde</dt>
+                  <dd className="mt-1 font-serif text-xl font-semibold text-gold sm:text-2xl">{formatUsd(imanaPricing.rentaDesdeM2, true)}<span className="block font-sans text-xs font-normal text-white/55">por m² al mes</span></dd>
                 </div>
                 <div className="rounded-xl border border-white/12 bg-white/5 px-4 py-3">
-                  <dt className="text-[0.7rem] uppercase tracking-wide text-white/50">Venta</dt>
-                  <dd className="font-serif text-xl font-semibold text-gold">desde {formatUsd(imanaPricing.ventaDesdeM2)}/m²</dd>
+                  <dt className="text-[0.7rem] uppercase tracking-wide text-white/50">Venta desde</dt>
+                  <dd className="mt-1 font-serif text-xl font-semibold text-gold sm:text-2xl">{formatUsd(imanaPricing.ventaDesdeM2)}<span className="block font-sans text-xs font-normal text-white/55">por m²</span></dd>
                 </div>
               </dl>
-              <ul className="mt-6 grid grid-cols-2 gap-2 text-sm text-white/75">
+              <ul className="mt-6 grid gap-2 text-sm text-white/75 sm:grid-cols-2">
                 {["Masterplan interactivo", "Oficina y mezzanine", "Boulevard interno de 15 m", "Energía industrial (IPPSA)"].map((f) => (
                   <li key={f} className="flex items-center gap-2">
                     <Icon name="check" size={16} className="shrink-0 text-gold" /> {f}
@@ -243,7 +233,7 @@ export default function HomePage() {
                 {executedCount}+ residencias construidas en Antigua Guatemala y sus alrededores.
               </p>
             </div>
-            <Link href="/proyectos" className="btn-ghost">
+            <Link href="/proyectos?estado=ejecutados" className="btn-ghost">
               Ver obra ejecutada <Icon name="arrow-right" size={16} />
             </Link>
           </div>

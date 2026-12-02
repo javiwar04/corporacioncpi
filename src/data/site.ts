@@ -36,8 +36,8 @@ export const site = {
 
   nav: [
     { label: "Inicio", href: "/" },
-    { label: "Proyectos", href: "/proyectos" },
-    { label: "IMANA", href: "/proyectos/imana" },
+    { label: "Residenciales", href: "/proyectos" },
+    { label: "IMANA", detail: "Parque industrial", href: "/proyectos/imana" },
     { label: "Hotelería", href: "/hoteleria" },
     { label: "Nosotros", href: "/contacto" },
   ],

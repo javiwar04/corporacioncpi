@@ -94,8 +94,12 @@ export default function UnitPage({ params }: { params: { slug: string; unit: str
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-navy/55">
           <Link href="/" className="hover:text-gold">Inicio</Link>
           <Icon name="chevron-right" size={14} />
-          <Link href="/proyectos" className="hover:text-gold">Proyectos</Link>
-          <Icon name="chevron-right" size={14} />
+          {project.category !== "industrial" && (
+            <>
+              <Link href="/proyectos" className="hover:text-gold">Residenciales</Link>
+              <Icon name="chevron-right" size={14} />
+            </>
+          )}
           <Link href={`/proyectos/${project.slug}`} className="hover:text-gold">{project.name}</Link>
           <Icon name="chevron-right" size={14} />
           <span className="text-navy/90">{unit.code}</span>

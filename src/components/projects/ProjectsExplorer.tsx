@@ -32,7 +32,10 @@ export function ProjectsExplorer({
       ? (tipoParam as ProjectCategory)
       : "all";
 
-  const [estado, setEstado] = useState<Estado>("disponibles");
+  const estadoParam = searchParams.get("estado");
+  const [estado, setEstado] = useState<Estado>(
+    estadoParam === "ejecutados" || estadoParam === "proximos" ? estadoParam : "disponibles"
+  );
   const [view, setView] = useState<"map" | "grid">("map");
   const [cat, setCat] = useState<ProjectCategory | "all">(initialCat);
   const [activeSlug, setActiveSlug] = useState<string | undefined>();
@@ -58,9 +61,9 @@ export function ProjectsExplorer({
 
   return (
     <div>
-      {/* Filtro principal: Disponibles / Ejecutados */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-full bg-white p-1 ring-1 ring-navy/12">
+      {/* Filtro principal (estado) + vista. En celular, a lo ancho; en PC, en una línea. */}
+      <div className="mb-6 flex flex-col gap-3 rounded-xl2 border border-navy/10 bg-white p-2 shadow-card sm:flex-row sm:items-center sm:justify-between">
+        <div className="grid grid-cols-3 gap-1 rounded-xl bg-cream p-1 sm:inline-grid">
           {([
             ["disponibles", "Disponibles", projects.length],
             ["proximos", "Próximos", proximos.length],
@@ -71,24 +74,24 @@ export function ProjectsExplorer({
               onClick={() => setEstado(val)}
               aria-pressed={estado === val}
               className={clsx(
-                "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+                "flex flex-col items-center justify-center rounded-lg px-2 py-2 text-sm font-medium transition-colors sm:flex-row sm:gap-1.5 sm:px-6 sm:py-2.5",
                 estado === val ? "bg-navy text-white" : "text-navy/60 hover:text-navy"
               )}
             >
-              {label} <span className="opacity-60">{count}</span>
+              {label} <span className="text-xs tabular-nums opacity-60 sm:text-sm">{count}</span>
             </button>
           ))}
         </div>
 
         {estado === "disponibles" && (
-          <div className="inline-flex rounded-full bg-white p-1 ring-1 ring-navy/12">
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-cream p-1 sm:inline-grid">
             {(["map", "grid"] as const).map((v) => (
               <button
                 key={v}
                 onClick={() => setView(v)}
                 aria-pressed={view === v}
                 className={clsx(
-                  "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
+                  "inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors sm:py-2.5",
                   view === v ? "bg-navy text-white" : "text-navy/60 hover:text-navy"
                 )}
               >
@@ -156,7 +159,8 @@ export function ProjectsExplorer({
         </>
       ) : (
         <>
-          {/* Sub-filtro por categoría */}
+          {/* Sub-filtro por categoría (solo si hay más de una) */}
+          {new Set(projects.map((p) => p.category)).size > 1 && (
           <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Filtrar por categoría">
             {CATEGORIES.map((c) => {
               const count = c === "all" ? projects.length : projects.filter((p) => p.category === c).length;
@@ -178,6 +182,7 @@ export function ProjectsExplorer({
               );
             })}
           </div>
+          )}
 
           {view === "grid" ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -186,7 +191,7 @@ export function ProjectsExplorer({
               ))}
             </div>
           ) : (
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,380px)_1fr]">
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,420px)_1fr]">
               <div ref={listRef} className="order-2 flex max-h-[640px] flex-col gap-3 overflow-y-auto pr-1 lg:order-1">
                 {filtered.map((p) => {
                   const c = projectCounters(p);
@@ -208,7 +213,7 @@ export function ProjectsExplorer({
                         <div className="flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-wide text-gold-deep">
                           {categoryLabels[p.category]} · <span className="text-navy/45">{projectStatusLabels[p.status]}</span>
                         </div>
-                        <p className="mt-0.5 truncate font-serif text-lg text-navy">{p.name}</p>
+                        <p className="mt-0.5 font-serif text-lg leading-snug text-navy">{p.name}</p>
                         <p className="flex items-center gap-1 truncate text-xs text-navy/55">
                           <Icon name="pin" size={13} className="text-gold" /> {p.location}
                         </p>
