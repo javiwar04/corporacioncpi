@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
-import { resolveUnitKey, unitSlug } from "@/data";
+import { resolveUnitKey, unitSlug, unitHref } from "@/data";
 import { displayPrice, formatArea } from "@/lib/format";
 import { statusMeta } from "@/lib/status";
 import { unitWhatsappLink } from "@/lib/whatsapp";
@@ -89,7 +89,7 @@ export default function CompararPage() {
                     {items.map(({ key, project, unit }) => (
                       <td key={key} className="px-3 py-3 text-center">
                         <div className="flex flex-col gap-2">
-                          <Link href={`/proyectos/${project.slug}/viviendas/${unitSlug(unit)}`} className="btn-ghost justify-center text-sm">Ver</Link>
+                          <Link href={unitHref(project, unit)} className="btn-ghost justify-center text-sm">Ver</Link>
                           <a href={unitWhatsappLink(project, unit)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp justify-center text-sm">
                             <Icon name="whatsapp" size={16} /> WhatsApp
                           </a>

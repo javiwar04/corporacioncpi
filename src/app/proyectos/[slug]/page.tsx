@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { getProjectBySlug, getAllProjectSlugs, projectCounters, categoryLabels, projectStatusLabels } from "@/data";
+import { getProjectBySlug, getAllProjectSlugs, projectCounters, categoryLabels, projectStatusLabels, isSingleResidence } from "@/data";
 import { site } from "@/data/site";
 import { formatCurrency } from "@/lib/format";
 import { projectWhatsappLink } from "@/lib/whatsapp";
@@ -14,6 +14,7 @@ import { Amenities } from "@/components/projects/Amenities";
 import { Gallery } from "@/components/projects/Gallery";
 import { ProjectsMapLazy } from "@/components/map/ProjectsMapLazy";
 import { ImanaPage } from "@/components/imana/ImanaPage";
+import { ResidenceDetail } from "@/components/residence/ResidenceDetail";
 
 export function generateStaticParams() {
   return getAllProjectSlugs().map((slug) => ({ slug }));
@@ -41,6 +42,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   // Se resuelve aquí y no con una ruta estática /proyectos/imana para no
   // romper las fichas /proyectos/imana/viviendas/[unit].
   if (project.slug === "imana") return <ImanaPage project={project} />;
+
+  // Residencial de una sola casa: la página del proyecto ES la ficha completa (sin paso intermedio).
+  if (isSingleResidence(project)) return <ResidenceDetail project={project} unit={project.units[0]} />;
 
   const counters = projectCounters(project);
   const priceFrom = project.units

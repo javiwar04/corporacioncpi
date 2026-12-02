@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useFavorites } from "@/components/favorites/FavoritesProvider";
-import { resolveUnitKey, unitSlug } from "@/data";
+import { resolveUnitKey, unitSlug, unitHref } from "@/data";
 import { displayPrice, formatArea } from "@/lib/format";
 import { Icon } from "@/components/ui/Icon";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -37,7 +37,7 @@ export default function FavoritosPage() {
             const price = displayPrice(unit);
             return (
               <div key={key} className="card overflow-hidden">
-                <Link href={`/proyectos/${project.slug}/viviendas/${unitSlug(unit)}`} className="relative block aspect-[4/3] bg-navy/5">
+                <Link href={unitHref(project, unit)} className="relative block aspect-[4/3] bg-navy/5">
                   {unit.coverImage && <Image src={unit.coverImage} alt={unit.code} fill sizes="33vw" className="object-cover" />}
                   <div className="absolute left-3 top-3"><StatusBadge status={unit.status} short /></div>
                 </Link>
@@ -49,7 +49,7 @@ export default function FavoritosPage() {
                   </div>
                   <p className="mt-1 text-xs text-navy/55">{formatArea(unit.constructionArea) ?? "—"}</p>
                   <div className="mt-3 flex gap-2">
-                    <Link href={`/proyectos/${project.slug}/viviendas/${unitSlug(unit)}`} className="btn-ghost flex-1">Ver</Link>
+                    <Link href={unitHref(project, unit)} className="btn-ghost flex-1">Ver</Link>
                     <button onClick={() => toggleFavorite(key)} className="btn-ghost !text-red-500" aria-label="Quitar de favoritos">
                       <Icon name="heart" size={18} className="fill-red-500" />
                     </button>

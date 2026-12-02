@@ -29,6 +29,7 @@ export function InteractiveFloorplan({ levels }: { levels: FloorplanLevel[] }) {
   const [levelIdx, setLevelIdx] = useState(0);
   const [selected, setSelected] = useState<FloorplanRoom | null>(null);
   const [hover, setHover] = useState<{ room: FloorplanRoom; x: number; y: number } | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
 
   const level = levels[levelIdx];
@@ -127,12 +128,33 @@ export function InteractiveFloorplan({ levels }: { levels: FloorplanLevel[] }) {
           )}
         </div>
 
-        {/* Lista de ambientes (alternativa accesible + leyenda) */}
+        {/* Lista de ambientes (alternativa accesible + leyenda). En celular va plegada. */}
         <div>
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-navy/45">
+          {/* Celular: ambiente tocado + botón para ver la lista */}
+          <div className="flex items-center gap-3 lg:hidden">
+            <p className="min-w-0 flex-1 text-sm text-navy/70">
+              {selected ? (
+                <span className="inline-flex items-center gap-2 font-semibold text-navy">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-[3px]" style={{ background: roomStyle(selected).color }} />
+                  {selected.name}
+                  {selected.area != null && <span className="font-normal text-navy/50">· {formatArea(selected.area)}</span>}
+                </span>
+              ) : (
+                "Toque un ambiente en el plano."
+              )}
+            </p>
+            <button
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
+              className="shrink-0 rounded-lg px-3 py-2 text-sm font-semibold text-navy ring-1 ring-navy/15"
+            >
+              {showAll ? "Ocultar" : `Ver los ${level.rooms.length} ambientes`}
+            </button>
+          </div>
+          <p className="mb-2 hidden text-xs font-medium uppercase tracking-wide text-navy/45 lg:block">
             Ambientes · {level.name}
           </p>
-          <ul className="grid grid-cols-2 gap-1.5 lg:grid-cols-1">
+          <ul className={clsx("mt-3 grid-cols-2 gap-1.5 lg:mt-0 lg:grid lg:grid-cols-1", showAll ? "grid" : "hidden")}>
             {level.rooms.map((room) => {
               const st = roomStyle(room);
               const isSel = selected?.id === room.id;

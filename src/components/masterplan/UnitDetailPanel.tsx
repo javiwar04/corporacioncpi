@@ -7,7 +7,7 @@ import type { Project, PropertyUnit } from "@/data/types";
 import { statusMeta } from "@/lib/status";
 import { displayPrice, formatArea } from "@/lib/format";
 import { unitWhatsappLink } from "@/lib/whatsapp";
-import { unitSlug } from "@/data";
+import { unitSlug, unitHref } from "@/data";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { FavoriteToggle, CompareToggle, ShareButton } from "@/components/favorites/UnitActions";
@@ -114,7 +114,7 @@ export function UnitDetailPanel({
           <div className="mt-4 flex items-center gap-2">
             <FavoriteToggle projectSlug={project.slug} unitCode={unit.code} />
             <CompareToggle projectSlug={project.slug} unitCode={unit.code} />
-            <ShareButton url={`/proyectos/${project.slug}/viviendas/${unitSlug(unit)}`} />
+            <ShareButton url={unitHref(project, unit)} />
           </div>
 
           {/* Especificaciones */}
@@ -150,7 +150,7 @@ export function UnitDetailPanel({
             <a href={unitWhatsappLink(project, unit)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp w-full">
               <Icon name="whatsapp" size={18} /> Solicitar por WhatsApp
             </a>
-            <Link href={`/proyectos/${project.slug}/viviendas/${unitSlug(unit)}`} className="btn-ghost w-full">
+            <Link href={unitHref(project, unit)} className="btn-ghost w-full">
               Ver detalle completo <Icon name="arrow-right" size={16} />
             </Link>
           </div>

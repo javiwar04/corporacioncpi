@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { findUnit, getAllUnitParams, similarUnits, unitSlug } from "@/data";
+import { findUnit, getAllUnitParams, similarUnits, unitSlug, isSingleResidence } from "@/data";
 import { site } from "@/data/site";
 import { statusMeta } from "@/lib/status";
 import { displayPrice, formatArea, formatCurrency } from "@/lib/format";
@@ -60,6 +60,8 @@ export default function UnitPage({ params }: { params: { slug: string; unit: str
   const found = findUnit(params.slug, params.unit);
   if (!found) notFound();
   const { project, unit } = found;
+  // Las casas únicas tienen su ficha completa en /proyectos/[slug].
+  if (isSingleResidence(project)) permanentRedirect(`/proyectos/${project.slug}`);
   const price = displayPrice(unit);
   const gallery = unit.gallery?.length ? unit.gallery : project.gallery ?? [];
   const similar = similarUnits(project, unit);

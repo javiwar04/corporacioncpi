@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project, PropertyUnit } from "@/data/types";
 import { displayPrice, formatArea } from "@/lib/format";
-import { unitSlug } from "@/data";
+import { unitSlug, unitHref } from "@/data";
 import { unitWhatsappLink } from "@/lib/whatsapp";
 import { Icon } from "@/components/ui/Icon";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -62,7 +62,7 @@ export function UnitCatalog({ project }: { project: Project }) {
                 </div>
 
                 <div className="mt-5 flex gap-2">
-                  <Link href={`/proyectos/${project.slug}/viviendas/${unitSlug(u)}`} className="btn-primary flex-1">
+                  <Link href={unitHref(project, u)} className="btn-primary flex-1">
                     Ver detalle
                   </Link>
                   <a href={unitWhatsappLink(project, u)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp" aria-label="WhatsApp">

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project, PropertyUnit } from "@/data/types";
-import { unitSlug, categoryLabels } from "@/data";
+import { unitSlug, unitHref, categoryLabels } from "@/data";
 import { displayPrice, formatArea } from "@/lib/format";
 import { Icon } from "@/components/ui/Icon";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -16,7 +16,7 @@ export function PropertyCard({
   unit: PropertyUnit;
   priority?: boolean;
 }) {
-  const href = `/proyectos/${project.slug}/viviendas/${unitSlug(unit)}`;
+  const href = unitHref(project, unit);
   const price = displayPrice(unit);
   const cover = unit.coverImage ?? project.coverImage;
   const title = unit.model ?? unit.code;

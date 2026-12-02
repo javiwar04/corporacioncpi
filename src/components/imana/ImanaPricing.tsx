@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Project } from "@/data/types";
 import { imanaAvailable, imanaTotals, imanaPricing } from "@/data/imana";
-import { unitSlug } from "@/data";
+import { unitSlug, unitHref } from "@/data";
 import { formatArea, formatUsd } from "@/lib/format";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Icon } from "@/components/ui/Icon";
@@ -113,7 +113,7 @@ export function ImanaPricing({ project }: { project: Project }) {
                 <td className="px-4 py-4">
                   <div className="flex items-center justify-end gap-3">
                     <Link
-                      href={`/proyectos/${project.slug}/viviendas/${unitSlug(unit)}`}
+                      href={unitHref(project, unit)}
                       className="text-xs font-medium text-navy/60 underline-offset-2 hover:text-navy hover:underline"
                     >
                       Ficha
@@ -195,7 +195,7 @@ export function ImanaPricing({ project }: { project: Project }) {
               <a href={solicitar(a.n)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp flex-1 justify-center">
                 <Icon name="whatsapp" size={18} /> Solicitar Bodega {a.n}
               </a>
-              <Link href={`/proyectos/${project.slug}/viviendas/${unitSlug(unit)}`} className="btn-ghost">
+              <Link href={unitHref(project, unit)} className="btn-ghost">
                 Ficha
               </Link>
             </div>

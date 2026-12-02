@@ -42,6 +42,16 @@ export function unitSlug(unit: PropertyUnit): string {
 }
 
 /** Resuelve una clave "slug/code-normalizado" (favoritos/comparación) a proyecto+unidad. */
+/** Residencial de una sola casa: su ficha completa vive en /proyectos/[slug] (sin paso intermedio). */
+export function isSingleResidence(project: Project): boolean {
+  return project.category !== "industrial" && !project.hasInteractiveMasterplan && project.units.length === 1;
+}
+
+/** Enlace a la ficha de una unidad (casa única → página del proyecto; bodegas → su ficha). */
+export function unitHref(project: Project, unit: PropertyUnit): string {
+  return isSingleResidence(project) ? `/proyectos/${project.slug}` : `/proyectos/${project.slug}/viviendas/${unitSlug(unit)}`;
+}
+
 export function resolveUnitKey(
   key: string
 ): { project: Project; unit: PropertyUnit } | undefined {
