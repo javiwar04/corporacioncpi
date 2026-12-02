@@ -1,3 +1,4 @@
+import { casaFuegoFloorplan, casaTierraAireFloorplan, casaDosCallesFloorplan } from "./floorplans";
 import type { Project } from "./types";
 import { imanaUnits } from "./units";
 
@@ -329,6 +330,7 @@ export const projects: Project[] = [
           "/projects/casa-fuego/vista-aerea.webp",
         ],
         floorPlans: ["/projects/casa-fuego/plan-primer-nivel.webp", "/projects/casa-fuego/plan-mezzanine.webp"],
+        interactiveFloorplan: casaFuegoFloorplan,
       },
     ],
   },
@@ -406,6 +408,7 @@ export const projects: Project[] = [
         "/projects/casa-tierra-y-casa-aire/piscina.webp",
       ],
       floorPlans: ["/projects/casa-tierra-y-casa-aire/plan-planta-baja.webp", "/projects/casa-tierra-y-casa-aire/plan-techos.webp"],
+      interactiveFloorplan: casaTierraAireFloorplan,
     })),
   },
 
@@ -484,6 +487,7 @@ export const projects: Project[] = [
           "/projects/casa-dos-calles/fachada-noche.webp",
         ],
         floorPlans: ["/projects/casa-dos-calles/plan-primer-nivel.webp", "/projects/casa-dos-calles/plan-segundo-nivel.webp"],
+        interactiveFloorplan: casaDosCallesFloorplan,
       },
     ],
   },
