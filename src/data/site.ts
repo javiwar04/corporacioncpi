@@ -5,7 +5,7 @@ export const site = {
   legalName: "Corporación CPI",
   tagline: "Diseñamos el Futuro, Lo Construimos Contigo.",
   description:
-    "Desarrollo inmobiliario premium en Guatemala. Viviendas, comercios y proyectos industriales con más de 10 años de experiencia y +30 proyectos ejecutados.",
+    "Desarrollo inmobiliario premium en Guatemala. Residenciales, comercios y proyectos industriales con más de 10 años de experiencia y +30 proyectos ejecutados.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://corporacioncpi.com",
 
   // Línea de oficina (se muestra como tel: en footer, contacto y fichas).

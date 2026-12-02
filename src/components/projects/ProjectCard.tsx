@@ -62,7 +62,7 @@ export function ProjectCard({ project, priority = false }: { project: Project; p
                 </p>
               </>
             ) : (
-              <span className="text-sm font-medium text-navy/50">Consultar precio</span>
+              <span className="text-sm font-medium text-navy/50">Más info para precio</span>
             )}
           </div>
           {counters.total > 1 && (

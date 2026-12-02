@@ -18,7 +18,7 @@ export default function FavoritosPage() {
         <div className="container-cpi py-12">
           <span className="kicker">Tu selección</span>
           <h1 className="mt-3 text-4xl font-medium text-navy">Favoritos</h1>
-          <p className="mt-2 text-navy/60">Viviendas y unidades que guardaste. Se conservan en este dispositivo.</p>
+          <p className="mt-2 text-navy/60">Residencias y bodegas que guardaste. Se conservan en este dispositivo.</p>
         </div>
       </section>
 
@@ -26,7 +26,7 @@ export default function FavoritosPage() {
         {ready && items.length === 0 && (
           <div className="grid place-items-center gap-3 rounded-xl2 border border-dashed border-navy/15 bg-white py-20 text-center">
             <Icon name="heart" size={32} className="text-navy/30" />
-            <p className="text-navy/60">Aún no has guardado ninguna vivienda.</p>
+            <p className="text-navy/60">Aún no has guardado ninguna propiedad.</p>
             <Link href="/proyectos" className="btn-primary">Explorar proyectos</Link>
           </div>
         )}
@@ -63,7 +63,7 @@ export default function FavoritosPage() {
         {items.length > 0 && (
           <div className="mt-8">
             <Link href="/comparar" className="btn-primary">
-              <Icon name="scale" size={18} /> Comparar viviendas
+              <Icon name="scale" size={18} /> Comparar propiedades
             </Link>
           </div>
         )}

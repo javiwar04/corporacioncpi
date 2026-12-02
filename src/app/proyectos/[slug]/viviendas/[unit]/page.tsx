@@ -58,10 +58,37 @@ export default function UnitPage({ params }: { params: { slug: string; unit: str
   const price = displayPrice(unit);
   const gallery = unit.gallery?.length ? unit.gallery : project.gallery ?? [];
   const similar = similarUnits(project, unit);
-  const context = `la vivienda ${unit.code} del proyecto ${project.name}`;
+  const noun = project.category === "industrial" ? "la bodega" : "la residencia";
+  const context = `${noun} ${unit.code} del proyecto ${project.name}`;
+  const whatsapp = unitWhatsappLink(project, unit);
+  const canRequest = statusMeta(unit.status).selectable;
 
   return (
-    <div className="bg-cream">
+    <div className="bg-cream pb-24 lg:pb-0">
+      {/* Celular/tablet: barra fija abajo con precio y solicitud, sin tener que bajar */}
+      {canRequest && (
+        <div
+          data-lead-bar
+          className="fixed inset-x-0 bottom-0 z-[55] flex items-center gap-3 border-t border-navy/10 bg-white/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden"
+        >
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[0.68rem] uppercase tracking-wide text-navy/50">{unit.code}</p>
+            <p className="truncate font-serif text-lg font-semibold leading-tight text-navy">{price ?? "Más info para precio"}</p>
+          </div>
+          <a href="#solicitar" className="shrink-0 rounded-lg px-3 py-2.5 text-sm font-semibold text-navy ring-1 ring-navy/15">
+            Información
+          </a>
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Solicitar ${unit.code} por WhatsApp`}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-2.5 text-sm font-semibold text-white"
+          >
+            <Icon name="whatsapp" size={17} /> Solicitar
+          </a>
+        </div>
+      )}
       <div className="container-cpi py-8">
         {/* Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-navy/55">
@@ -88,6 +115,19 @@ export default function UnitPage({ params }: { params: { slug: string; unit: str
               <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-gold-deep">{project.name}</p>
               <h1 className="mt-1 font-serif text-4xl font-medium text-navy">{unit.model ?? unit.code}</h1>
               {unit.model && <p className="text-sm text-navy/50">Código oficial: {unit.code}</p>}
+              {/* Celular: precio y botones justo debajo del título */}
+              <div className="mt-4 flex flex-wrap items-center gap-3 lg:hidden">
+                {price ? (
+                  <p className="mr-auto font-serif text-2xl font-semibold text-navy">{price}</p>
+                ) : (
+                  <p className="mr-auto font-medium text-navy/55">Más info para precio</p>
+                )}
+                {canRequest && (
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+                    <Icon name="whatsapp" size={18} /> Solicitar por WhatsApp
+                  </a>
+                )}
+              </div>
               {unit.description && <p className="mt-4 leading-relaxed text-navy/75">{unit.description}</p>}
             </div>
 
@@ -161,7 +201,7 @@ export default function UnitPage({ params }: { params: { slug: string; unit: str
                 {price ? (
                   <p className="font-serif text-3xl font-semibold text-navy">{price}</p>
                 ) : (
-                  <p className="text-lg font-medium text-navy/55">Precio a consultar</p>
+                  <p className="text-lg font-medium text-navy/55">Más info para precio</p>
                 )}
                 {unit.priceConfirmed === false && unit.price != null && (
                   <p className="text-xs text-status-reserved">Valor preliminar — a confirmar</p>
@@ -169,7 +209,7 @@ export default function UnitPage({ params }: { params: { slug: string; unit: str
               </div>
 
               <div className="mt-5 flex flex-col gap-2">
-                <a href={unitWhatsappLink(project, unit)} target="_blank" rel="noopener noreferrer" className="btn-whatsapp justify-center">
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp justify-center">
                   <Icon name="whatsapp" size={18} /> Solicitar por WhatsApp
                 </a>
                 <a href="#solicitar" className="btn-primary justify-center">Solicitar información</a>

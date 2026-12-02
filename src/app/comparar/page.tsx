@@ -32,7 +32,7 @@ export default function CompararPage() {
       <section className="border-b border-navy/8 bg-white">
         <div className="container-cpi py-12">
           <span className="kicker">Comparación</span>
-          <h1 className="mt-3 text-4xl font-medium text-navy">Comparar viviendas</h1>
+          <h1 className="mt-3 text-4xl font-medium text-navy">Comparar propiedades</h1>
           <p className="mt-2 text-navy/60">Compara hasta 3 unidades lado a lado.</p>
         </div>
       </section>
@@ -41,7 +41,7 @@ export default function CompararPage() {
         {ready && items.length === 0 ? (
           <div className="grid place-items-center gap-3 rounded-xl2 border border-dashed border-navy/15 bg-white py-20 text-center">
             <Icon name="scale" size={32} className="text-navy/30" />
-            <p className="text-navy/60">No has agregado viviendas para comparar.</p>
+            <p className="text-navy/60">No has agregado propiedades para comparar.</p>
             <Link href="/proyectos" className="btn-primary">Explorar proyectos</Link>
           </div>
         ) : (

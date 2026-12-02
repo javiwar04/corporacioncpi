@@ -7,7 +7,7 @@ import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
 export const metadata: Metadata = {
   title: "Proyectos",
   description:
-    "Explora los desarrollos inmobiliarios de Corporación CPI en un mapa interactivo: vivienda en Antigua Guatemala y bodegas industriales en Petén.",
+    "Explora los desarrollos inmobiliarios de Corporación CPI en un mapa interactivo: residenciales en Antigua Guatemala y bodegas industriales en Petén.",
 };
 
 export default function ProyectosPage() {
@@ -19,7 +19,7 @@ export default function ProyectosPage() {
           <h1 className="mt-3 text-4xl font-medium text-navy sm:text-5xl">Nuestros proyectos</h1>
           <p className="mt-3 max-w-2xl text-navy/65">
             Ubica cada desarrollo en el mapa, revisa disponibilidad y entra al masterplan
-            interactivo para elegir tu vivienda o bodega. Explora también nuestra obra ejecutada.
+            interactivo para elegir tu residencia o bodega. Explora también nuestra obra ejecutada.
           </p>
         </div>
       </section>

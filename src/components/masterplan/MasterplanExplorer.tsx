@@ -118,7 +118,7 @@ export function MasterplanExplorer({ project }: { project: Project }) {
               }}
               placeholder={`Buscar unidad (ej. ${units[0]?.code ?? "A-01"})`}
               className="w-full rounded-lg border border-navy/12 bg-cream/60 py-2.5 pl-10 pr-3 text-sm text-navy outline-none focus:border-gold"
-              aria-label="Buscar vivienda por código"
+              aria-label="Buscar por código"
             />
           </div>
 
@@ -168,7 +168,7 @@ export function MasterplanExplorer({ project }: { project: Project }) {
               value={filters.model ?? ""}
               onChange={(e) => setFilters((f) => ({ ...f, model: e.target.value || undefined }))}
               className="rounded-full border border-navy/12 bg-white px-3 py-1.5 text-xs font-medium text-navy"
-              aria-label="Modelo de vivienda"
+              aria-label="Modelo"
             >
               <option value="">Todos los modelos</option>
               {meta.models.map((m) => (

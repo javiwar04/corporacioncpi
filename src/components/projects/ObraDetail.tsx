@@ -65,7 +65,7 @@ export function ObraDetail({
       {/* Descripción + detalles */}
       <section className="container-cpi grid gap-10 py-14 lg:grid-cols-[1.4fr_1fr]">
         <div>
-          <span className="kicker">La vivienda</span>
+          <span className="kicker">La residencia</span>
           <h2 className="mt-3 text-3xl font-medium text-navy">Sobre esta casa</h2>
           {description && <p className="mt-4 leading-relaxed text-navy/75">{description}</p>}
         </div>

@@ -103,7 +103,7 @@ export function UnitDetailPanel({
             {price ? (
               <span className="font-serif text-xl font-semibold text-navy">{price}</span>
             ) : (
-              <span className="text-sm font-medium text-navy/55">Precio a consultar</span>
+              <span className="text-sm font-medium text-navy/55">Más info para precio</span>
             )}
             {unit.priceConfirmed === false && unit.price != null && (
               <span className="text-xs text-status-reserved">(preliminar)</span>

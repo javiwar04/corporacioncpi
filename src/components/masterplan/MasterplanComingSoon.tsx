@@ -20,7 +20,7 @@ export function MasterplanComingSoon({ note }: { note?: string }) {
         <h3 className="font-serif text-2xl font-medium text-navy">Masterplan próximamente</h3>
         <p className="max-w-md text-sm leading-relaxed text-navy/60">
           {note ??
-            "El plano interactivo de lotificación de este proyecto estará disponible pronto. Mientras tanto, explora las viviendas en el catálogo y consulta cada ficha."}
+            "El plano interactivo de lotificación de este proyecto estará disponible pronto. Mientras tanto, explora las residencias en el catálogo y consulta cada ficha."}
         </p>
       </div>
     </div>

@@ -64,7 +64,7 @@ export function CompareToggle({
         }
       }}
       aria-pressed={active}
-      title={full ? "Máximo 3 viviendas para comparar" : undefined}
+      title={full ? "Máximo 3 propiedades para comparar" : undefined}
       className={clsx(
         "inline-flex items-center gap-2 rounded-md transition-colors",
         labelled ? "btn-ghost" : "grid h-9 w-9 place-items-center border border-navy/12 bg-white/80 hover:border-navy/30",

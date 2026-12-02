@@ -13,6 +13,7 @@ import { UnitCatalog } from "@/components/projects/UnitCatalog";
 import { Amenities } from "@/components/projects/Amenities";
 import { Gallery } from "@/components/projects/Gallery";
 import { ProjectsMapLazy } from "@/components/map/ProjectsMapLazy";
+import { ImanaPage } from "@/components/imana/ImanaPage";
 
 export function generateStaticParams() {
   return getAllProjectSlugs().map((slug) => ({ slug }));
@@ -35,6 +36,11 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function ProjectPage({ params }: { params: { slug: string } }) {
   const project = getProjectBySlug(params.slug);
   if (!project) notFound();
+
+  // IMANA tiene su propia página (contenido comercial y de mercado extenso).
+  // Se resuelve aquí y no con una ruta estática /proyectos/imana para no
+  // romper las fichas /proyectos/imana/viviendas/[unit].
+  if (project.slug === "imana") return <ImanaPage project={project} />;
 
   const counters = projectCounters(project);
   const priceFrom = project.units
@@ -104,7 +110,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               <Icon name="whatsapp" size={18} /> Consultar por WhatsApp
             </a>
             <a href="#masterplan" className="btn-ghost border-white/25 bg-white/10 text-white hover:bg-white/20">
-              {project.hasInteractiveMasterplan ? "Seleccione su vivienda" : "Ver viviendas"}
+              {project.hasInteractiveMasterplan ? "Seleccione su residencia" : "Ver residencias"}
             </a>
           </div>
         </div>
@@ -152,21 +158,21 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
-      {/* Masterplan / Seleccione su vivienda */}
+      {/* Masterplan / Seleccione su residencia */}
       <section id="masterplan" className="scroll-mt-20 bg-cream py-14">
         <div className="container-cpi">
-          <span className="kicker">{project.hasInteractiveMasterplan ? "Masterplan interactivo" : "Viviendas"}</span>
+          <span className="kicker">{project.hasInteractiveMasterplan ? "Masterplan interactivo" : "Residencias"}</span>
           <h2 className="mt-3 text-3xl font-medium text-navy sm:text-4xl">
             {project.hasInteractiveMasterplan
               ? project.category === "industrial"
                 ? "Seleccione su bodega"
-                : "Seleccione su vivienda"
+                : "Seleccione su residencia"
               : "Modelos disponibles"}
           </h2>
           <p className="mt-3 max-w-2xl text-navy/60">
             {project.hasInteractiveMasterplan
               ? "Explore la distribución real del complejo sobre el plano oficial, identifique las unidades disponibles y consulte cada ficha."
-              : "Consulte las características de cada vivienda, su plano de distribución y solicite información sin salir de la página."}
+              : "Consulte las características de cada residencia, su plano de distribución y solicite información sin salir de la página."}
           </p>
 
           <div className="mt-8">

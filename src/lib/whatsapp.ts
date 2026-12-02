@@ -10,8 +10,12 @@ export function whatsappLink(message: string): string {
 
 export function unitWhatsappMessage(project: Project, unit: PropertyUnit): string {
   if (unit.whatsappMessage) return unit.whatsappMessage;
-  const noun = project.category === "industrial" ? "la bodega" : "la vivienda";
-  return `Hola, deseo recibir información sobre ${noun} ${unit.code} del proyecto ${project.name}.`;
+  const noun = project.category === "industrial" ? "la bodega" : "la residencia";
+  const label = unit.model ?? unit.code;
+  // «la residencia Casa Fuego» en vez de «la residencia Casa Fuego del proyecto Casa Fuego».
+  return label === project.name
+    ? `Hola, deseo recibir información sobre ${noun} ${label}.`
+    : `Hola, deseo recibir información sobre ${noun} ${label} del proyecto ${project.name}.`;
 }
 
 export function unitWhatsappLink(project: Project, unit: PropertyUnit): string {

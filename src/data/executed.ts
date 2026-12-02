@@ -25,6 +25,24 @@ const SERENISIMA =
 
 export const executedProjects: ExecutedProject[] = [
   {
+    // Casa remodelada de la presentación Julio–Agosto 2026 (código PA-02). Se vendió
+    // en diciembre 2026: salió de /proyectos y pasó al portafolio de ejecutados.
+    slug: "casa-remodelada-portal-de-antigua",
+    name: "Casa remodelada en Portal de Antigua",
+    location: "Portal de Antigua · Antigua Guatemala, ingreso por calle Chipilapa",
+    description:
+      "Casa colonial completamente remodelada en el condominio Portal de Antigua: patio central con fuente como corazón de la casa, cocina en tonos Privilege Green con detalles dorados y, en el segundo nivel, suite principal, sala familiar y terraza con pérgola de madera con vista a los volcanes.",
+    details: [
+      "4 dormitorios · 3.5 baños · 2 niveles",
+      "≈220 m² de construcción",
+      "Patio central colonial con fuente",
+      "Suite principal con walk-in closet y baño privado",
+      "Terraza y pérgola de madera con vista a volcanes",
+    ],
+    image: "/ejecutados/casa-remodelada-portal-de-antigua.webp",
+    galleryCount: 12,
+  },
+  {
     // Casa del brochure `Portal de Antigua CPI 2025.pdf`. Se vendió en 2026 y pasó
     // de la ficha en venta (/proyectos/portal-de-antigua) al portafolio de ejecutados.
     slug: "casa-portal-de-antigua",

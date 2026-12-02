@@ -98,6 +98,14 @@
   }
 }
 
+/* En celular, las páginas con barra de solicitud propia (IMANA) ocultan el
+   botón flotante general de WhatsApp para no duplicarlo ni taparlo. */
+@media (max-width: 1023px) {
+  body:has([data-lead-bar]) .wa-fab {
+    display: none;
+  }
+}
+
 /* Leaflet: contenedor y estética premium */
 .leaflet-container {
   background: #eae7df;

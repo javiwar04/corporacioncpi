@@ -38,7 +38,7 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <Link href="/comparar" className="text-white/60 hover:text-gold">Comparar viviendas</Link>
+              <Link href="/comparar" className="text-white/60 hover:text-gold">Comparar propiedades</Link>
             </li>
           </ul>
         </div>

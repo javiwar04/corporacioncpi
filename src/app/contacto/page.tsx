@@ -74,7 +74,7 @@ export default function QuienesSomosPage() {
         <h2 className="mt-3 text-3xl font-medium text-navy sm:text-4xl">Construcciones conscientes</h2>
         <p className="mt-3 max-w-2xl text-navy/65">
           En Corporación CPI cada proyecto nace desde el corazón de sus integrantes, con el propósito
-          de hacer feliz a las personas en sus nuevos espacios, ya sea para vivienda o uso comercial.
+          de hacer feliz a las personas en sus nuevos espacios, ya sea para uso residencial o comercial.
         </p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((p) => (

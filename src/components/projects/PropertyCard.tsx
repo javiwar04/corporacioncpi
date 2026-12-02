@@ -19,6 +19,9 @@ export function PropertyCard({
   const href = `/proyectos/${project.slug}/viviendas/${unitSlug(unit)}`;
   const price = displayPrice(unit);
   const cover = unit.coverImage ?? project.coverImage;
+  const title = unit.model ?? unit.code;
+  // Si la casa y el proyecto se llaman igual (Casa Fuego / Casa Fuego), arriba va la ciudad.
+  const kicker = project.name !== title ? project.name : project.city ?? categoryLabels[project.category];
 
   return (
     <Link
@@ -44,10 +47,10 @@ export function PropertyCard({
 
       <div className="p-5">
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-gold-deep">
-          {project.name}
+          {kicker}
         </p>
         <div className="mt-1 flex items-start justify-between gap-2">
-          <h3 className="font-serif text-xl font-medium text-navy">{unit.model ?? unit.code}</h3>
+          <h3 className="font-serif text-xl font-medium text-navy">{title}</h3>
           <Icon
             name="arrow-right"
             size={18}
@@ -86,7 +89,7 @@ export function PropertyCard({
           {price ? (
             <p className="font-serif text-lg font-semibold text-navy">{price}</p>
           ) : (
-            <span className="text-sm font-medium text-navy/50">Consultar precio</span>
+            <span className="text-sm font-medium text-navy/50">Más info para precio</span>
           )}
           <span className="text-sm font-semibold text-gold-deep group-hover:underline">
             Ver propiedad
