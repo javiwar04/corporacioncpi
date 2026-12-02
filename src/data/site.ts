@@ -6,7 +6,7 @@ export const site = {
   tagline: "Diseñamos el Futuro, Lo Construimos Contigo.",
   description:
     "Desarrollo inmobiliario premium en Guatemala. Residenciales, comercios y proyectos industriales con más de 10 años de experiencia y +30 proyectos ejecutados.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://corporacioncpi.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.desarrolloscpi.com",
 
   // Línea de oficina (se muestra como tel: en footer, contacto y fichas).
   phone: process.env.NEXT_PUBLIC_PHONE || "+502 2333 7054",
