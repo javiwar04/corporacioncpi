@@ -16,6 +16,10 @@ const nextConfig = {
       // Antigua Gardens pasó a llamarse Villa Armonía.
       { source: "/proyectos/antigua-gardens", destination: "/proyectos/villa-armonia", permanent: true },
       { source: "/proyectos/antigua-gardens/:path*", destination: "/proyectos/villa-armonia/:path*", permanent: true },
+      // Casa Tierra y Casa Aire se separaron en dos fichas (dic. 2026)
+      { source: "/proyectos/casa-tierra-y-casa-aire/viviendas/casa-aire", destination: "/proyectos/casa-aire/viviendas/casa-aire", permanent: true },
+      { source: "/proyectos/casa-tierra-y-casa-aire/viviendas/casa-tierra", destination: "/proyectos/casa-tierra/viviendas/casa-tierra", permanent: true },
+      { source: "/proyectos/casa-tierra-y-casa-aire", destination: "/proyectos/casa-tierra", permanent: true },
     ];
   },
   images: {

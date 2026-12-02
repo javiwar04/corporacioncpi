@@ -3,9 +3,7 @@
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import { useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
 import type { Project } from "@/data/types";
-import { projectCounters, categoryLabels, projectStatusLabels } from "@/data";
 import { mapTileLayer } from "@/lib/mapTiles";
 
 // Iconos de categoría como path SVG (para el marcador personalizado).
@@ -34,7 +32,6 @@ export default function ProjectsMap({
   const mapRef = useRef<any>(null);
   const markersRef = useRef<Record<string, any>>({});
   const clusterRef = useRef<any>(null);
-  const router = useRouter();
 
   useEffect(() => {
     let cancelled = false;
@@ -69,7 +66,6 @@ export default function ProjectsMap({
 
       projects.forEach((p) => {
         if (!p.coordinates) return;
-        const counters = projectCounters(p);
         const glyph = CATEGORY_GLYPH[p.category];
         const marker = L.marker([p.coordinates.latitude, p.coordinates.longitude], {
           icon: L.divIcon({
@@ -85,29 +81,8 @@ export default function ProjectsMap({
           }),
         });
 
-        const availLine =
-          counters.total > 1
-            ? `<div style="display:flex;align-items:center;gap:6px;margin-top:6px"><span style="width:8px;height:8px;border-radius:9px;background:#2F9E6E"></span><span style="font-size:12px;color:#2F9E6E;font-weight:600">${counters.available} de ${counters.total} disponibles</span></div>`
-            : "";
-        const approx = p.coordinates.approximate
-          ? `<div style="font-size:10px;color:#8A8F98;margin-top:4px">Ubicación aproximada</div>`
-          : "";
-
-        marker.bindPopup(
-          `<div style="font-family:var(--font-sans),sans-serif">
-             <div style="height:120px;background:#08053E url('${p.coverImage}') center/cover"></div>
-             <div style="padding:12px 14px 14px">
-               <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#9A7C3C;font-weight:600">${categoryLabels[p.category]} · ${projectStatusLabels[p.status]}</div>
-               <div style="font-family:var(--font-serif),serif;font-size:18px;color:#08053E;margin-top:2px">${p.name}</div>
-               <div style="font-size:12px;color:#6b6b7a;margin-top:2px">${p.location}</div>
-               <div style="font-size:12.5px;color:#3a3a48;margin-top:8px;line-height:1.45">${p.shortDescription}</div>
-               ${availLine}${approx}
-               <a href="/proyectos/${p.slug}" style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:#08053E;color:#fff;padding:8px 14px;border-radius:6px;font-size:13px;font-weight:500;text-decoration:none">Ver proyecto →</a>
-             </div>
-           </div>`,
-          { closeButton: true, minWidth: 260 }
-        );
-
+        // La ficha NO es un popup de Leaflet: la dibuja ProjectsExplorer encima del mapa.
+        // (Los popups se cerraban solos en el celular al reagrupar los pines tras el zoom.)
         marker.on("click", () => onSelect?.(p.slug));
         markersRef.current[p.slug] = marker;
         cluster.addLayer(marker);
@@ -137,29 +112,32 @@ export default function ProjectsMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projects]);
 
-  // Sincronización: abrir/centrar el marcador activo
+  // Sincronización: centrar el pin activo (la ficha la muestra el componente padre).
   useEffect(() => {
-    if (!activeSlug || !mapRef.current) return;
+    const map = mapRef.current;
+    if (!map) return;
+    Object.entries(markersRef.current).forEach(([slug, m]) => {
+      m.setZIndexOffset(slug === activeSlug ? 1000 : 0);
+      m.getElement()?.classList.toggle("cpi-pin-active", slug === activeSlug);
+    });
+    if (!activeSlug) return;
     const marker = markersRef.current[activeSlug];
     if (!marker) return;
-    const map = mapRef.current;
-    const open = () => {
-      // Centrar un poco más abajo del pin para que la ficha (que se abre hacia arriba) quepa entera.
-      const z = Math.max(map.getZoom(), 14);
-      const pt = map.project(marker.getLatLng(), z).subtract([0, 140]);
-      map.setView(map.unproject(pt, z), z, { animate: false });
-      marker.openPopup();
-    };
-    // Si el pin está dentro de un grupo (el círculo con número), primero se abre el grupo;
-    // si no, el grupo se redibuja al terminar el zoom y cierra la ficha.
     const cluster = clusterRef.current;
+    const center = () => {
+      const z = Math.max(map.getZoom(), 14);
+      // El pin queda en el tercio superior: abajo va la ficha.
+      const pt = map.project(marker.getLatLng(), z).add([0, map.getSize().y * 0.18]);
+      map.setView(map.unproject(pt, z), z, { animate: true });
+    };
     if (cluster?.getVisibleParent && cluster.getVisibleParent(marker) !== marker) {
-      cluster.zoomToShowLayer(marker, open);
+      cluster.zoomToShowLayer(marker, () => {
+        marker.getElement()?.classList.add("cpi-pin-active");
+      });
     } else {
-      open();
+      center();
     }
   }, [activeSlug, focusKey]);
-
   return (
     <div
       ref={ref}

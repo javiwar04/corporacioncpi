@@ -9,8 +9,90 @@ import { imanaUnits } from "./units";
 // (ver CONTENT_TODO.md). Los precios sin confirmar usan priceConfirmed:false.
 // ─────────────────────────────────────────────────────────────
 
-export const projects: Project[] = [
-  // ── RESIDENCIAL: Refugio de la Condesa ───────────────────────
+// ── Casa Tierra y Casa Aire · Paseo Antigua ─────────────────────
+// Fuente: «Casa tierra y Casa Aire.pdf» (presentación «Casa 3 · Paseo Antigua»,
+// proyecto 2026) + renders sueltos. Son dos casas con el MISMO diseño; cada una
+// tiene su propia ficha y su propio pin para que el cliente las vea como dos opciones.
+const TA = "/projects/casa-tierra-y-casa-aire";
+function casaPaseoAntigua(n: "Tierra" | "Aire"): Project {
+  const slug = `casa-${n.toLowerCase()}`;
+  const other = n === "Tierra" ? "Casa Aire" : "Casa Tierra";
+  const cover = n === "Tierra" ? `${TA}/cover.webp` : `${TA}/patio-central.webp`;
+  const gallery = [
+    `${TA}/cover.webp`,
+    `${TA}/patio-central.webp`,
+    `${TA}/sala-comedor.webp`,
+    `${TA}/cocina.webp`,
+    `${TA}/dormitorio-master.webp`,
+    `${TA}/zaguan-patio.webp`,
+    `${TA}/corredor.webp`,
+    `${TA}/jardin-posterior.webp`,
+    `${TA}/piscina.webp`,
+    `${TA}/estar-exterior.webp`,
+    `${TA}/dormitorio-2.webp`,
+    `${TA}/corredor-privado.webp`,
+  ].sort((x, y) => (x === cover ? -1 : y === cover ? 1 : 0));
+  return {
+    id: slug,
+    slug,
+    name: `Casa ${n}`,
+    tagline: "Vivir Antigua, en Paseo Antigua",
+    location: "Residencial Paseo Antigua · Santa Inés del Monte Pulciano, Antigua Guatemala",
+    city: "Antigua Guatemala",
+    // Aproximadas: las dos casas están en el mismo condominio; se separan unos metros para que cada una tenga su pin.
+    coordinates:
+      n === "Tierra"
+        ? { latitude: 14.5557, longitude: -90.7198, approximate: true }
+        : { latitude: 14.5551, longitude: -90.7190, approximate: true },
+    status: "en-preventa",
+    category: "residencial",
+    shortDescription:
+      "4 dormitorios (2 máster), piscina, patio central y 413 m² de construcción sobre 450 m² de terreno.",
+    description: `Casa ${n} está pensada para vivir Antigua. La sala social tiene chimenea y artesonado de madera, con arcos y acabados tipo estuco veneciano que la conectan al patio; el comedor recibe de 8 a 10 personas. La cocina tiene isla-desayunador con nicho para vinera, espacio para refrigerador twin, torre de hornos y alacena, bajo una linternilla con iluminación cenital. Son 4 dormitorios: dos máster con walk-in closet y tocador, y dos adicionales con baño y clóset, con ducha exterior en el área máster y jardín posterior. Afuera, piscina de 6 × 3 m, estar exterior con barra, horno de pizza y parrilla, corredores, jardín, patio y elementos de calicanto. Comparte diseño con ${other}, también disponible en el mismo condominio.`,
+    highlights: [
+      "450 m² de terreno · 413 m² de construcción",
+      "4 dormitorios: 2 máster con walk-in closet y tocador",
+      "Sala con chimenea y artesonado de madera; comedor para 8 a 10 personas",
+      "Cocina con isla, vinera y linternilla con luz cenital",
+      "Piscina de 6 × 3 m, barra, horno de pizza y parrilla",
+      "Condominio con calles de adoquín, garita 24/7 y plaza comercial al ingreso",
+    ],
+    coverImage: cover,
+    gallery,
+    amenities: [
+      { label: "Calles de adoquín estilo antigüeño", icon: "road" },
+      { label: "Garita de seguridad 24/7", icon: "shield" },
+      { label: "Pozo propio", icon: "water" },
+      { label: "Plaza comercial al ingreso", icon: "building" },
+    ],
+    hasInteractiveMasterplan: false,
+    priceNote: "Más info para precio",
+    sourceDocuments: ["Casa tierra y Casa Aire.pdf"],
+    units: [
+      {
+        id: slug,
+        projectId: slug,
+        code: `Casa ${n}`,
+        status: "available",
+        bedrooms: 4,
+        bathrooms: 4.5,
+        levels: 1,
+        lotArea: 450,
+        constructionArea: 413,
+        currency: "USD",
+        featured: true,
+        description:
+          "Construcción de 377 m² en el primer nivel + 40 m² de terraza utilizable; 73 m² de área libre. 4 dormitorios (2 máster), 4 baños privados, baño de visitas, cuarto de servicio, lavandería, garaje, piscina y jardín.",
+        coverImage: cover,
+        gallery: gallery.slice(1, 8),
+        floorPlans: [`${TA}/plan-planta-baja.webp`, `${TA}/plan-techos.webp`],
+        interactiveFloorplan: casaTierraAireFloorplan,
+      },
+    ],
+  };
+}
+
+export const projects: Project[] = [  // ── RESIDENCIAL: Refugio de la Condesa ───────────────────────
   {
     id: "refugio-de-la-condesa",
     slug: "refugio-de-la-condesa",
@@ -335,82 +417,8 @@ export const projects: Project[] = [
     ],
   },
 
-  // ── RESIDENCIAL: Casa Tierra y Casa Aire · Paseo Antigua ─────
-  // Fuente: «Casa tierra y Casa Aire.pdf» (presentación «Casa 3 · Paseo Antigua»,
-  // proyecto 2026) + renders sueltos. Ambas casas comparten este diseño.
-  {
-    id: "casa-tierra-y-casa-aire",
-    slug: "casa-tierra-y-casa-aire",
-    name: "Casa Tierra y Casa Aire",
-    tagline: "Dos casas gemelas para vivir Antigua",
-    location: "Residencial Paseo Antigua · Santa Inés del Monte Pulciano, Antigua Guatemala",
-    city: "Antigua Guatemala",
-    coordinates: { latitude: 14.5555, longitude: -90.7195, approximate: true },
-    status: "en-preventa",
-    category: "residencial",
-    shortDescription:
-      "Dos residencias del mismo diseño: 4 dormitorios (2 máster), piscina, patio central y 413 m² de construcción sobre 450 m² de terreno.",
-    description:
-      "Casa Tierra y Casa Aire comparten un mismo diseño pensado para vivir Antigua. La sala social tiene chimenea y artesonado de madera, con arcos y acabados tipo estuco veneciano que la conectan al patio; el comedor recibe de 8 a 10 personas. La cocina tiene isla-desayunador con nicho para vinera, espacio para refrigerador twin, torre de hornos y alacena, bajo una linternilla con iluminación cenital. Son 4 dormitorios: dos máster con walk-in closet y tocador, y dos adicionales con baño y clóset, con ducha exterior en el área máster y jardín posterior. Afuera, piscina de 6 × 3 m, estar exterior con barra, horno de pizza y parrilla, corredores, jardín, patio y elementos de calicanto.",
-    highlights: [
-      "450 m² de terreno · 413 m² de construcción",
-      "4 dormitorios: 2 máster con walk-in closet y tocador",
-      "Sala con chimenea y artesonado de madera; comedor para 8 a 10 personas",
-      "Cocina con isla, vinera y linternilla con luz cenital",
-      "Piscina de 6 × 3 m, barra, horno de pizza y parrilla",
-      "Condominio con calles de adoquín, garita 24/7 y plaza comercial al ingreso",
-    ],
-    coverImage: "/projects/casa-tierra-y-casa-aire/cover.webp",
-    gallery: [
-      "/projects/casa-tierra-y-casa-aire/patio-central.webp",
-      "/projects/casa-tierra-y-casa-aire/sala-comedor.webp",
-      "/projects/casa-tierra-y-casa-aire/cocina.webp",
-      "/projects/casa-tierra-y-casa-aire/dormitorio-master.webp",
-      "/projects/casa-tierra-y-casa-aire/zaguan-patio.webp",
-      "/projects/casa-tierra-y-casa-aire/corredor.webp",
-      "/projects/casa-tierra-y-casa-aire/jardin-posterior.webp",
-      "/projects/casa-tierra-y-casa-aire/piscina.webp",
-      "/projects/casa-tierra-y-casa-aire/estar-exterior.webp",
-      "/projects/casa-tierra-y-casa-aire/dormitorio-2.webp",
-      "/projects/casa-tierra-y-casa-aire/corredor-privado.webp",
-    ],
-    amenities: [
-      { label: "Calles de adoquín estilo antigüeño", icon: "road" },
-      { label: "Garita de seguridad 24/7", icon: "shield" },
-      { label: "Pozo propio", icon: "water" },
-      { label: "Plaza comercial al ingreso", icon: "building" },
-    ],
-    hasInteractiveMasterplan: false,
-    priceNote: "Más info para precio",
-    sourceDocuments: ["Casa tierra y Casa Aire.pdf"],
-    units: (["Tierra", "Aire"] as const).map((n) => ({
-      id: `casa-${n.toLowerCase()}`,
-      projectId: "casa-tierra-y-casa-aire",
-      code: `Casa ${n}`,
-      status: "available" as const,
-      bedrooms: 4,
-      bathrooms: 4.5,
-      levels: 1,
-      lotArea: 450,
-      constructionArea: 413,
-      currency: "USD",
-      featured: true,
-      description:
-        "Construcción de 377 m² en el primer nivel + 40 m² de terraza utilizable; 73 m² de área libre. 4 dormitorios (2 máster), 4 baños privados, baño de visitas, cuarto de servicio, lavandería, garaje, piscina y jardín.",
-      coverImage:
-        n === "Tierra" ? "/projects/casa-tierra-y-casa-aire/cover.webp" : "/projects/casa-tierra-y-casa-aire/patio-central.webp",
-      gallery: [
-        "/projects/casa-tierra-y-casa-aire/sala-comedor.webp",
-        "/projects/casa-tierra-y-casa-aire/cocina.webp",
-        "/projects/casa-tierra-y-casa-aire/dormitorio-master.webp",
-        "/projects/casa-tierra-y-casa-aire/zaguan-patio.webp",
-        "/projects/casa-tierra-y-casa-aire/jardin-posterior.webp",
-        "/projects/casa-tierra-y-casa-aire/piscina.webp",
-      ],
-      floorPlans: ["/projects/casa-tierra-y-casa-aire/plan-planta-baja.webp", "/projects/casa-tierra-y-casa-aire/plan-techos.webp"],
-      interactiveFloorplan: casaTierraAireFloorplan,
-    })),
-  },
+  // ── RESIDENCIAL: Casa Tierra y Casa Aire · Paseo Antigua (una ficha cada una) ─
+  ...(["Tierra", "Aire"] as const).map(casaPaseoAntigua),
 
   // ── RESIDENCIAL: Casa Dos Calles · Portal de Antigua ─────────
   // Fuente: «Casa_Dos_Calles_CPI.pdf» (renders y planos; sin áreas ni precio).

@@ -65,9 +65,18 @@ export function ProjectsExplorer({
     return list;
   }, [projects, cat, qParam]);
 
+  const activeProject = filtered.find((p) => p.slug === activeSlug);
+
   const selectFromMap = (slug: string) => {
     setActiveSlug(slug);
-    document.getElementById(`proj-row-${slug}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    setFocusKey((k) => k + 1);
+    // Solo se desplaza la lista por dentro (en PC, donde está al lado del mapa).
+    // En celular la lista está debajo: mover la página alejaba al cliente del mapa y de la ficha.
+    const list = listRef.current;
+    const row = document.getElementById(`proj-row-${slug}`);
+    if (list && row && window.matchMedia("(min-width: 1024px)").matches) {
+      list.scrollTo({ top: row.offsetTop - list.offsetTop - 8, behavior: "smooth" });
+    }
   };
 
   return (
@@ -237,13 +246,54 @@ export function ProjectsExplorer({
                   );
                 })}
               </div>
-              <div ref={mapBoxRef} className="order-1 h-[460px] scroll-mt-24 overflow-hidden rounded-xl2 border border-navy/10 lg:order-2 lg:h-[640px]">
+              <div ref={mapBoxRef} className="relative order-1 h-[480px] scroll-mt-24 overflow-hidden rounded-xl2 border border-navy/10 lg:order-2 lg:h-[640px]">
                 <ProjectsMapLazy projects={filtered} activeSlug={activeSlug} focusKey={focusKey} onSelect={selectFromMap} className="h-full w-full" />
+                {activeProject && (
+                  <MapCard project={activeProject} onClose={() => setActiveSlug(undefined)} />
+                )}
               </div>
             </div>
           )}
         </>
       )}
+    </div>
+  );
+}
+
+// Ficha del proyecto activo, dibujada sobre el mapa (no es un popup de Leaflet, así no se cierra sola).
+function MapCard({ project: p, onClose }: { project: Project; onClose: () => void }) {
+  const c = projectCounters(p);
+  return (
+    <div className="absolute inset-x-3 bottom-3 z-[1001] animate-slide-up overflow-hidden rounded-xl bg-white shadow-float ring-1 ring-navy/10 sm:left-auto sm:right-4 sm:bottom-4 sm:w-[340px]">
+      <button
+        onClick={onClose}
+        className="absolute right-2 top-2 z-10 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-navy shadow-card"
+        aria-label="Cerrar ficha"
+      >
+        <Icon name="close" size={16} />
+      </button>
+      <div className="flex">
+        <div className="relative w-28 shrink-0 bg-navy/5 sm:w-32">
+          <Image src={p.coverImage} alt={p.name} fill sizes="128px" className="object-cover" />
+        </div>
+        <div className="min-w-0 flex-1 p-3.5 pr-10">
+          <p className="text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-gold-deep">
+            {projectStatusLabels[p.status]}
+            {p.coordinates?.approximate && <span className="font-normal normal-case tracking-normal text-navy/40"> · ubicación aprox.</span>}
+          </p>
+          <p className="mt-0.5 font-serif text-lg leading-snug text-navy">{p.name}</p>
+          <p className="mt-0.5 line-clamp-2 text-xs text-navy/55">{p.location}</p>
+          {c.total > 1 && (
+            <p className="mt-1 text-xs font-semibold text-status-available">{c.available} de {c.total} disponibles</p>
+          )}
+        </div>
+      </div>
+      <Link
+        href={`/proyectos/${p.slug}`}
+        className="flex items-center justify-center gap-1.5 bg-navy px-4 py-3 text-sm font-semibold text-white hover:bg-navy/90"
+      >
+        Ver residencia <Icon name="arrow-right" size={16} />
+      </Link>
     </div>
   );
 }
