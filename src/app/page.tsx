@@ -71,26 +71,26 @@ export default function HomePage() {
       {/* ── HERO + 3 PUERTAS ───────────────────────────────── */}
       <section className="relative overflow-hidden bg-navy text-white">
 
-        <div className="container-cpi relative z-10 pb-16 pt-20 sm:pt-24">
+        <div className="container-cpi relative z-10 pb-12 pt-8 sm:pb-16 sm:pt-16 lg:pb-12 lg:pt-10">
           <div className="mx-auto max-w-4xl text-center">
-            <span className="kicker text-gold-soft animate-fade-in">Desarrollo inmobiliario · Guatemala</span>
-            <h1 className="mt-6 font-serif text-4xl font-normal leading-[1.05] tracking-tight animate-slide-up sm:text-6xl lg:text-7xl">
+            <span className="kicker text-gold-soft animate-fade-in tracking-[0.16em] sm:tracking-[0.28em]">Desarrollo inmobiliario · Guatemala</span>
+            <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.05] tracking-tight animate-slide-up sm:text-6xl lg:mt-4 lg:text-7xl">
               Diseñamos el futuro,
               <br />
               <span className="italic text-gold">lo construimos contigo.</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/70 animate-slide-up">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/70 animate-slide-up sm:mt-6 sm:text-lg lg:mt-4">
               Residenciales en Antigua y Ciudad de Guatemala, bodegas industriales y hotelería en Petén.
               ¿Qué está buscando?
             </p>
           </div>
 
-          <nav aria-label="Líneas de negocio" className="mt-12 grid gap-4 animate-slide-up md:grid-cols-3">
+          <nav aria-label="Líneas de negocio" className="mt-8 grid gap-4 animate-slide-up sm:mt-12 md:grid-cols-3 lg:mt-8">
             {doors.map((d, i) => (
               <Link
                 key={d.title}
                 href={d.href}
-                className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-xl2 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-1 hover:ring-gold/60 md:min-h-[360px]"
+                className="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-xl2 ring-1 ring-white/15 transition-all duration-300 hover:-translate-y-1 hover:ring-gold/60 md:min-h-[360px] lg:min-h-[330px]"
               >
                 <Image
                   src={d.image}
