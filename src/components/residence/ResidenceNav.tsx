@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 
 // Barra de secciones de la ficha: fija bajo el navbar, marca la sección visible.
 // Celular: pestañas del mismo ancho a todo lo ancho. PC: nombre + pestañas + botón de solicitud.
@@ -10,10 +10,14 @@ export function ResidenceNav({
   items,
   name,
   ctaHref,
+  ctaLabel = "Solicitar información",
+  ctaIcon = "whatsapp",
 }: {
   items: { id: string; label: string }[];
   name: string;
   ctaHref: string;
+  ctaLabel?: string;
+  ctaIcon?: IconName;
 }) {
   const [active, setActive] = useState<string | null>(null);
 
@@ -60,7 +64,7 @@ export function ResidenceNav({
           ))}
         </nav>
         <a href={ctaHref} target="_blank" rel="noopener noreferrer" className="ml-auto hidden shrink-0 items-center gap-2 rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy/90 lg:inline-flex">
-          <Icon name="whatsapp" size={16} /> Solicitar información
+          <Icon name={ctaIcon} size={16} /> {ctaLabel}
         </a>
       </div>
     </div>

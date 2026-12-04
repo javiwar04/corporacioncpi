@@ -213,7 +213,7 @@ export default function HomePage() {
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {hotels.slice(0, 4).map((h) => (
-            <Link key={h.slug} href="/hoteleria" className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-navy/5">
+            <Link key={h.slug} href={`/hoteleria/${h.slug}`} className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-navy/5">
               <Image src={h.image} alt={h.name} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/10 to-transparent" />
               <span className="absolute inset-x-0 bottom-0 p-3 text-sm font-medium text-white">{h.name}</span>

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
+import { remoteImageProps } from "@/lib/hotelImage";
 import { Lightbox } from "@/components/projects/Gallery";
 
 // Portada de fotos de la ficha de una casa.
@@ -50,7 +51,7 @@ export function ResidenceHero({
               className="relative h-full w-full shrink-0 snap-center bg-navy/5"
               aria-label={`Ampliar foto ${i + 1} de ${images.length}`}
             >
-              <Image src={src} alt={`${title} — foto ${i + 1}`} fill priority={i === 0} sizes="100vw" className="object-cover" />
+              <Image {...remoteImageProps(src)} src={src} alt={`${title} — foto ${i + 1}`} fill priority={i === 0} sizes="100vw" className="object-cover" />
             </button>
           ))}
         </div>
@@ -80,6 +81,7 @@ export function ResidenceHero({
             aria-label={`Ampliar foto ${i + 1}`}
           >
             <Image
+              {...remoteImageProps(src)}
               src={src}
               alt={`${title} — foto ${i + 1}`}
               fill

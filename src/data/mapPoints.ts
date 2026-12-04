@@ -165,7 +165,7 @@ export function buildMasterPoints(): MasterPoint[] {
     title: "Hoteles de Petén",
     subtitle: `${hotels.length} hoteles y alojamientos`,
     href: "/hoteleria",
-    items: hotels.map((h) => ({ name: h.name, sub: h.location, href: "/hoteleria", thumb: h.image })),
+    items: hotels.map((h) => ({ name: h.name, sub: h.location, href: `/hoteleria/${h.slug}`, thumb: h.image })),
   });
 
   return points;

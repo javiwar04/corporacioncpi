@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
+import { remoteImageProps } from "@/lib/hotelImage";
 
 // Visor a pantalla completa (flechas, teclado y contador). Lo usan la galería y la portada de la ficha.
 export function Lightbox({
@@ -50,7 +51,7 @@ export function Lightbox({
         <Icon name="chevron-right" size={24} className="rotate-180" />
       </button>
       <div className="relative h-[80vh] w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
-        <Image src={images[index]} alt={`${title} — imagen ${index + 1}`} fill sizes="100vw" className="object-contain" />
+        <Image {...remoteImageProps(images[index])} src={images[index]} alt={`${title} — imagen ${index + 1}`} fill sizes="100vw" className="object-contain" />
       </div>
       <button
         className="absolute right-4 z-10 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20"
@@ -80,7 +81,7 @@ export function Gallery({ images, title }: { images: string[]; title: string }) 
             className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-navy/5"
             aria-label={`Ampliar imagen ${i + 1} de ${title}`}
           >
-            <Image src={src} alt={`${title} — imagen ${i + 1}`} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+            <Image {...remoteImageProps(src)} src={src} alt={`${title} — imagen ${i + 1}`} fill sizes="(max-width:768px) 50vw, 25vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
           </button>
         ))}
       </div>
